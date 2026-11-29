@@ -34,7 +34,7 @@ class ClientProjectController extends Controller
         $search = trim($validated['search'] ?? '');
 
         if ($search !== '') {
-            $query->where('title', 'like', "%{$request->query('search')}%");
+            $query->where('title', 'like', "%{$search}%");
         }
 
         $status = $validated['status'] ?? null;
