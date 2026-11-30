@@ -6,6 +6,7 @@ use App\Http\Requests\UpdateClientProfileRequest;
 use App\Http\Resources\Profile\ClientProfileResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 class ClientProfileController extends Controller
 {
@@ -25,15 +26,28 @@ class ClientProfileController extends Controller
         $client = $request->user();
         $validated = $request->validated();
         $oldAvatar = $client->avatar;
+        $newAvatar = null;
 
         if ($request->hasFile('avatar')) {
-            $validated['avatar'] = $request->file('avatar')->store('profiles', 'public');
+            $newAvatar = $request->file('avatar')->store('profiles', 'public');
+            if (!$newAvatar) {
+                throw new RuntimeException("Avatar uploaded failed");
+            }
+            $validated['avatar'] = $newAvatar;
         }
 
-        $client->update($validated);
+        try {
+            $client->update($validated);
+        } catch (\Throwable $e) {
+            if ($newAvatar) {
+                Storage::disk('public')->delete($newAvatar);
+            }
+
+            throw $e;
+        }
 
         if (
-            isset($validated['avatar'])
+            $newAvatar
             && $oldAvatar
             && Storage::disk('public')->exists($oldAvatar)
         ) {

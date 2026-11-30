@@ -26,11 +26,11 @@ class UpdateClientProfileRequest extends FormRequest
     {
         $user = $this->user();
         return [
-            'firstName' => ['required', 'string', 'min:2'],
-            'lastName' => ['required', 'string', 'min:2'],
-            'phone' => ['required', 'string', "min:1"],
-            'country' => ['required', 'string', "min:3"],
-            'city' => ['required', 'string', "min:3"],
+            'firstName' => ['required', 'string', 'min:2', 'max:30'],
+            'lastName' => ['required', 'string', 'min:2', 'max:30'],
+            'phone' => ['required', 'string', "min:7", "max:20"],
+            'country' => ['required', 'string', "min:2", "max:30"],
+            'city' => ['required', 'string', "min:2", "max:30"],
             'avatar' => [Rule::requiredIf(fn() => !$user->avatar), File::image()->types(['jpeg', 'png', 'jpg', 'webp'])->max('3MB')]
         ];
     }

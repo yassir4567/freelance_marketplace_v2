@@ -34,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::prefix('freelancer')->group(function () {
             Route::get('/dashboard', [FreelancerDashboardController::class, 'index']);
             Route::get("/profile", [FreelancerProfileController::class, "show"]);
+            Route::put("/profile", [FreelancerProfileController::class, "update"]);
         });
     });
 
