@@ -6,6 +6,7 @@ use App\Http\Controllers\ClientDashboardController;
 use App\Http\Controllers\ClientProfileController;
 use App\Http\Controllers\ClientProjectController;
 use App\Http\Controllers\FreelancerDashboardController;
+use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:freelancer')->group(function () {
         Route::prefix('freelancer')->group(function () {
             Route::get('/dashboard', [FreelancerDashboardController::class, 'index']);
+            Route::get("/profile", [FreelancerProfileController::class, "show"]);
         });
     });
 
