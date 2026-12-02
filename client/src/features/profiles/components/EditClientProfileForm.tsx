@@ -1,25 +1,25 @@
 import { Input } from "@/components/ui/input";
-import type { ClientProfile } from "../types/profile.types";
 import defaultAvatar from "@/assets/images/avatar.png";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { createUpdateProfileSchema } from "../schema/profile.schema";
+import { createUpdateClientProfileSchema } from "../schema/profile.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type z from "zod";
 import { Field } from "@/components/ui/field";
 import { profileApi } from "@/api/profile.api";
 import { useNavigate } from "react-router-dom";
 import { useRequiredAuth } from "@/context/AuthContext";
+import type { ClientProfile } from "../types/profile.types";
 
-interface EditProfileFormProps {
+interface EditClientProfileFormProps {
   profile: ClientProfile;
 }
 
-export default function EditProfileForm({ profile }: EditProfileFormProps) {
+export default function EditClientProfileForm({ profile }: EditClientProfileFormProps) {
   const [isEditMode, setIsEditMode] = useState(false);
   const { reloadMe } = useRequiredAuth();
 
-  const updateProfileSchema = createUpdateProfileSchema(
+  const updateProfileSchema = createUpdateClientProfileSchema(
     Boolean(profile.avatar),
   );
 

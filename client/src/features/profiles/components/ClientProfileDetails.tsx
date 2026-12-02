@@ -1,10 +1,10 @@
 import type { ClientProfile } from "../types/profile.types";
 
-interface ProfileDetailsProps {
+interface ClientProfileDetailsProps {
   information: Pick<ClientProfile, "phone" | "email" | "country" | "city">;
 }
 
-export default function ProfileDetails({ information }: ProfileDetailsProps) {
+export default function ClientProfileDetails({ information }: ClientProfileDetailsProps) {
   return (
     <div className="flex flex-col gap-5 border border-gray-300 rounded-2xl p-6">
       <div>

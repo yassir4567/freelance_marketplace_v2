@@ -3,7 +3,7 @@ import LoadingProfileSkeleton from "../components/LoadingProfileSkeleton";
 import ProfileError from "../components/ProfileError";
 import ProfileOverview from "../components/ProfileOverview";
 import { useProfile } from "../hooks/useProfile";
-import ProfileDetails from "../components/ProfileDetails";
+import ClientProfileDetails from "../components/ClientProfileDetails";
 
 export default function ClientProfilePage() {
   const { profile, isLoading, error } = useProfile();
@@ -42,7 +42,7 @@ export default function ClientProfilePage() {
       <div className="grid grid-cols-[280px_1fr] gap-4">
         <ProfileOverview overview={profileOverview} />
         <main className="flex flex-col gap-4">
-          <ProfileDetails information={profileInformation} />
+          <ClientProfileDetails information={profileInformation} />
         </main>
       </div>
     </div>

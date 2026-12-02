@@ -1,4 +1,4 @@
-import EditProfileForm from "../components/EditProfileForm";
+import EditClientProfileForm from "../components/EditClientProfileForm";
 import LoadingProfileSkeleton from "../components/LoadingProfileSkeleton";
 import ProfileError from "../components/ProfileError";
 import { useProfile } from "../hooks/useProfile";
@@ -17,7 +17,7 @@ export default function EditProfilePage() {
         <h3 className="text-lg font-medium">Edit your profile</h3>
       </div>
       <div>
-        <EditProfileForm profile={profile} />
+        <EditClientProfileForm profile={profile} />
       </div>
     </div>
   );

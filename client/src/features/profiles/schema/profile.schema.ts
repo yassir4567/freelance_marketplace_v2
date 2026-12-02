@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const createUpdateProfileSchema = (hasExistingAvatar: boolean) => {
+export const createUpdateClientProfileSchema = (hasExistingAvatar: boolean) => {
   return z.object({
     firstName: z
       .string()
