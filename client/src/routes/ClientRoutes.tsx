@@ -7,7 +7,7 @@ import ProjectDetailsPage from "@/features/projects/client-projects/pages/Projec
 import ProjectDetailsLayout from "@/features/projects/client-projects/layouts/ProjectDetailsLayout";
 import EditProjectPage from "@/features/projects/client-projects/pages/EditProjectPage";
 import ClientProfilePage from "@/features/profiles/pages/ClientProfilePage";
-import EditProfilePage from "@/features/profiles/pages/EditProfilePage";
+import EditClientProfilePage from "@/features/profiles/pages/EditClientProfilePage";
 
 export const ClientRoutes = [
   {
@@ -44,7 +44,7 @@ export const ClientRoutes = [
           },
           {
             path: "/client/profile/edit",
-            element: <EditProfilePage />,
+            element: <EditClientProfilePage />,
           },
         ],
       },

@@ -1,4 +1,5 @@
-type Role = "client" | "freelancer" | "admin";
+export type Role = "client" | "freelancer" | "admin";
+export type AccountRole = "client" | "freelancer";
 
 export type User = {
   id: number;

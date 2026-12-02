@@ -15,7 +15,9 @@ interface EditClientProfileFormProps {
   profile: ClientProfile;
 }
 
-export default function EditClientProfileForm({ profile }: EditClientProfileFormProps) {
+export default function EditClientProfileForm({
+  profile,
+}: EditClientProfileFormProps) {
   const [isEditMode, setIsEditMode] = useState(false);
   const { reloadMe } = useRequiredAuth();
 
@@ -38,9 +40,9 @@ export default function EditClientProfileForm({ profile }: EditClientProfileForm
     defaultValues: {
       firstName: profile.firstName,
       lastName: profile.lastName,
-      country: profile.country,
-      city: profile.city,
-      phone: profile.phone,
+      country: profile.country ?? "",
+      city: profile.city ?? "",
+      phone: profile.phone ?? "",
       avatar: null,
     },
     resolver: zodResolver(updateProfileSchema),

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import type { ClientProfile } from "../types/profile.types";
+import type {ProfileByRole } from "../types/profile.types";
 import { profileApi } from "@/api/profile.api";
+import type { AccountRole } from "@/types/user.types";
 
-export const useProfile = () => {
-  const [profile, setProfile] = useState<ClientProfile | null>(null);
+export const useProfile = <T extends AccountRole> (role: T) => {
+  const [profile, setProfile] = useState<ProfileByRole<T> | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -14,7 +15,7 @@ export const useProfile = () => {
       setError("");
 
       try {
-        const result = await profileApi.get();
+        const result = await profileApi.get(role);
 
         if (!result.success) {
           setError(

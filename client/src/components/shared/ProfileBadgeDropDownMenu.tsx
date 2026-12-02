@@ -5,6 +5,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { Role } from "@/types/user.types";
 import { FiUser } from "react-icons/fi";
 import { FiLogOut } from "react-icons/fi";
 import { RiMenu4Fill } from "react-icons/ri";
@@ -13,10 +14,12 @@ import { Link } from "react-router-dom";
 
 interface ProfileBadgeDropDownMenuProps {
   logout: () => Promise<void>;
+  userRole: Role;
 }
 
 export default function ProfileBadgeDropDownMenu({
   logout,
+  userRole,
 }: ProfileBadgeDropDownMenuProps) {
   return (
     <div>
@@ -30,7 +33,10 @@ export default function ProfileBadgeDropDownMenu({
         />
         <DropdownMenuContent>
           <DropdownMenuItem className="p-0 m-0.5">
-            <Link to="/client/profile" className="flex items-center gap-2 w-full p-1">
+            <Link
+              to={`/${userRole}/profile`}
+              className="flex items-center gap-2 w-full p-1"
+            >
               <FiUser />
               <span>Profile</span>
             </Link>

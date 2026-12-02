@@ -1,8 +1,8 @@
-import type { ClientProfile } from "../types/profile.types";
+import type { User } from "@/types/user.types";
 import defaultAvatar from "@/assets/images/avatar.png";
 
 interface ProfileOverviewProps {
-  overview: Pick<ClientProfile, "firstName" | "lastName" | "avatar" | "role">;
+  overview: Pick<User, "firstName" | "lastName" | "avatar" | "role">;
 }
 
 export default function ProfileOverview({ overview }: ProfileOverviewProps) {

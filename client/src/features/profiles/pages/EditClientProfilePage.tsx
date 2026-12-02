@@ -3,8 +3,8 @@ import LoadingProfileSkeleton from "../components/LoadingProfileSkeleton";
 import ProfileError from "../components/ProfileError";
 import { useProfile } from "../hooks/useProfile";
 
-export default function EditProfilePage() {
-  const { profile, isLoading, error } = useProfile();
+export default function EditClientProfilePage() {
+  const { profile, isLoading, error } = useProfile("client");
 
   if (isLoading) return <LoadingProfileSkeleton />;
 
