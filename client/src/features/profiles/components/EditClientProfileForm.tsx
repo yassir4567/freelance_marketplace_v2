@@ -70,7 +70,7 @@ export default function EditClientProfileForm({
       payload.append("avatar", data.avatar);
     }
 
-    const result = await profileApi.update(payload);
+    const result = await profileApi.update<"client">(payload, "client");
 
     if (!result.success) {
       if (result.status === 422 && result.errors) {
@@ -91,7 +91,7 @@ export default function EditClientProfileForm({
 
     reloadMe();
     setIsEditMode(false);
-    navigate("/client/dashboard");
+    navigate("/client/profile");
   };
 
   const onGoBack = () => {

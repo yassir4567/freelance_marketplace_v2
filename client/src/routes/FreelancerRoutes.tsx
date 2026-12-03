@@ -2,6 +2,7 @@ import FreelancerProfilePage from "@/features/profiles/pages/FreelancerProfilePa
 import FreelancerDashboardPage from "../features/dashboards/freelancer-dashboard/pages/FreelancerDashboardPage";
 import FreelancerLayout from "../layouts/FreelancerLayout";
 import ProtectedRoutes from "./ProtectedRoutes";
+import EditFreelancerProfilePage from "@/features/profiles/pages/EditFreelancerProfilePage";
 
 export const FreelancerRoutes = [
   {
@@ -17,6 +18,10 @@ export const FreelancerRoutes = [
           {
             path: "/freelancer/profile",
             element: <FreelancerProfilePage />,
+          },
+          {
+            path: "/freelancer/profile/edit",
+            element: <EditFreelancerProfilePage />,
           },
         ],
       },

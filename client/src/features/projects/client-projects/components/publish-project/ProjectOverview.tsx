@@ -1,7 +1,6 @@
-import { removeSpecialCharacter } from "@/utils/helpers";
+import { getCategoryNameById, getSkillNameById, removeSpecialCharacter } from "@/utils/helpers";
 import type { PublishProjectFormInput } from "../../schema/project.schema";
 import type { Category } from "@/types/category.types";
-import { getCategoryNameById, getSkillNameById } from "../../utils/helpers";
 import type { Skill } from "@/types/skill.types";
 import { MdOutlineNavigateNext } from "react-icons/md";
 
